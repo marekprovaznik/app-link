@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Open in Claude</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;font:17px system-ui,sans-serif}
+#app{padding:18px 40px;border-radius:14px;background:#b4532f;color:#fff;font-weight:600;text-decoration:none}
+#web{color:inherit;opacity:.7}
+</style>
+</head>
+<body>
+<a id="app" hidden>Open in Claude</a>
+<a id="web" hidden>Open in the browser</a>
+<p id="none" hidden>This link is not complete.</p>
+<script>
+const route = location.hash.slice(1);
+if (/^code\/(new\?[\w.~%&=*!'()+-]+|session_\w+)$/.test(route)) {
+    const app = document.getElementById("app");
+    const web = document.getElementById("web");
+    app.href = "claude://" + route;
+    web.href = "https://claude.ai/" + route;
+    app.hidden = web.hidden = false;
+    location.href = app.href;
+} else {
+    document.getElementById("none").hidden = false;
+}
+</script>
+</body>
+</html>
